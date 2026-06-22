@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng dẫn cài đặt ChatGPT to Word or PDF</title>
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary: #f8fafc;
+            --text-main: #0f172a;
+            --text-light: #475569;
+            --bg-color: #ffffff;
+            --border: #e2e8f0;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--text-main);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary);
+            border-color: #cbd5e1;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 10rem 2rem 6rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        /* Stats/Trust Bar */
+        .trust-bar {
+            margin-top: 3rem;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Features Section */
+        .features {
+            background-color: var(--secondary);
+            padding: 6rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 4rem;
+            font-size: 1.1rem;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            background-color: #eff6ff;
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #1e293b;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* How it works Section */
+        .steps-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 3rem;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            position: relative;
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), #3b82f6);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-right: 2rem;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #0f172a;
+        }
+
+        .step-content p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+        
+        .step-highlight {
+            background-color: #f8fafc;
+            padding: 1rem;
+            border-left: 4px solid var(--primary);
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        .step-img {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .step-img img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .step-img img:hover {
+            transform: scale(1.02);
+        }
+
+        /* FAQ Section */
+        .faq {
+            background-color: var(--secondary);
+            padding: 6rem 2rem;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            padding: 1.5rem;
+        }
+
+        .faq-question {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-answer {
+            color: var(--text-light);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-white {
+            background-color: white;
+            color: var(--primary);
+            font-size: 1.1rem;
+            padding: 1rem 2rem;
+        }
+
+        .btn-white:hover {
+            background-color: #f8fafc;
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #020617;
+            color: #94a3b8;
+            text-align: center;
+            padding: 3rem 2rem;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .step { flex-direction: column; }
+            .step-number { margin-bottom: 1.5rem; }
+            .trust-bar { flex-direction: column; gap: 1rem; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+                </svg>
+                ChatExport
+            </a>
+            <div class="nav-links">
+                <a href="#features">Tính năng nổi bật</a>
+                <a href="#how-to">Cách cài đặt & Sử dụng</a>
+                <a href="#faq">Hỏi đáp</a>
+            </div>
+            <a href="https://chromewebstore.google.com/detail/chatgpt-to-word-or-pdf/mjdmggegbkookpcmbdllcnbfboikcbop" target="_blank" class="btn btn-primary" style="padding: 0.6rem 1.25rem; font-size: 0.95rem;">
+                Tải Tiện ích Ngay
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Lưu trữ nội dung ChatGPT ra<br><span>Word & PDF</span> siêu tốc</h1>
+        <p>Giải pháp tối ưu giúp bạn tải xuống các đoạn hội thoại ChatGPT. Giữ nguyên 100% định dạng bảng biểu, mã code, hình ảnh và công thức Toán học chỉ với 1 cú click chuột.</p>
+        <div class="hero-buttons">
+            <a href="https://chromewebstore.google.com/detail/chatgpt-to-word-or-pdf/mjdmggegbkookpcmbdllcnbfboikcbop" target="_blank" class="btn btn-primary" style="font-size: 1.1rem; padding: 0.875rem 2rem;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 1.97c-.012-1.229-.441-2.455-1.282-3.296-1.503-1.503-4.087-1.503-5.59 0-1.503 1.503-1.503 4.087 0 5.59.84.84 2.067 1.27 3.296 1.282l-1.97 1.97c-1.844-.456-3.486-1.787-4.148-3.794-.972-2.946 1.104-5.918 4.148-6.195 3.03-.275 5.688 1.579 6.195 4.148.291 1.488-.135 2.929-.679 4.325z"/></svg>
+                Thêm vào Chrome (Miễn phí)
+            </a>
+            <a href="#how-to" class="btn btn-secondary" style="font-size: 1.1rem; padding: 0.875rem 2rem;">
+                Xem Hướng Dẫn
+            </a>
+        </div>
+        
+        <div class="trust-bar">
+            <div class="trust-item">
+                <svg width="20" height="20" fill="none" stroke="var(--success)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                Đánh giá 4.8/5 Sao
+            </div>
+            <div class="trust-item">
+                <svg width="20" height="20" fill="none" stroke="var(--success)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                Hơn 70.000+ Người dùng
+            </div>
+            <div class="trust-item">
+                <svg width="20" height="20" fill="none" stroke="var(--success)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                An toàn & Bảo mật 100%
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <h2 class="section-title">Khác biệt tạo nên đẳng cấp</h2>
+        <p class="section-subtitle">Chấm dứt hoàn toàn việc copy-paste thủ công gây vỡ định dạng.</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
+                </div>
+                <h3>Render Toán học cực chuẩn</h3>
+                <p>Tiện ích hỗ trợ mạnh mẽ các ký hiệu Toán học phức tạp, phân số, phương trình vật lý. Khắc phục triệt để lỗi mất chữ, vỡ font khi xuất sang tài liệu Word.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                </div>
+                <h3>Bảng biểu & Hình ảnh nguyên vẹn</h3>
+                <p>Bảo toàn 100% cấu trúc của các bảng phân tích dữ liệu, tự động nhúng các hình ảnh được sinh ra hoặc gửi đi trong ChatGPT vào thẳng file báo cáo.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <h3>Nhúng thẳng vào giao diện</h3>
+                <p>Nút bấm tải file được tích hợp khéo léo ngay bên cạnh mỗi câu trả lời của AI và ở trên cùng góc phải. Xuất từng câu trả lời độc lập hoặc nguyên cả đoạn chat dài.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Work / Guide Section -->
+    <section id="how-to" class="steps-container">
+        <h2 class="section-title">Hướng dẫn Cài đặt & Sử dụng chi tiết</h2>
+        <p class="section-subtitle">Chỉ mất 30 giây để thiết lập công cụ mạnh mẽ này.</p>
+        
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h3>Cài đặt Tiện ích từ Cửa hàng Chrome</h3>
+                <p>Nhấn vào liên kết bên dưới để mở trang tải tiện ích chính thức. Trên góc phải màn hình, nhấp vào nút <strong>"Thêm vào Chrome" (Add to Chrome)</strong>. Sau đó xác nhận bằng cách bấm "Thêm tiện ích" trên hộp thoại hiện ra.</p>
+                
+                <a href="https://chromewebstore.google.com/detail/chatgpt-to-word-or-pdf/mjdmggegbkookpcmbdllcnbfboikcbop" target="_blank" style="display: inline-flex; align-items: center; gap: 5px; color: var(--primary); text-decoration: none; font-weight: 600; margin-bottom: 1.5rem;">
+                    👉 Mở link cài đặt tại đây
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+
+                <div class="step-img">
+                    <!-- Ảnh 1 sẽ được nạp ở đây -->
+                    <img src="step1.png" alt="Cài đặt extension Chat Export từ Chrome Web Store" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h3>Thực hiện Hội thoại trên ChatGPT</h3>
+                <p>Bây giờ hãy truy cập vào trang web <code>chatgpt.com</code> (hoặc tải lại trang nếu bạn đang mở sẵn). Yêu cầu AI viết báo cáo, làm luận văn, hay giải bài tập toán học phức tạp như bình thường.</p>
+                <div class="step-img">
+                    <!-- Ảnh 2 sẽ được nạp ở đây -->
+                    <img src="step2.png" alt="Giao diện chat với ChatGPT" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h3>Xuất File Word hoặc PDF chỉ với 1 cú Click</h3>
+                <p>Kiểm tra kỹ giao diện, bạn sẽ thấy:</p>
+                <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem; color: var(--text-light);">
+                    <li><strong>Ở dưới cùng của mỗi câu trả lời:</strong> Có biểu tượng nút DOCX hoặc PDF nhỏ xíu, nhấp vào đây để chỉ tải đoạn trả lời đó.</li>
+                    <li><strong>Ở góc phải màn hình chat:</strong> Có một nút lớn hơn cho phép bạn tải toàn bộ lịch sử cuộc trò chuyện hiện tại.</li>
+                </ul>
+                <p>Chỉ cần nhấp chuột, file sẽ tự động xử lý (sẽ mất vài giây nếu có công thức Toán học để render ảnh nét) và tải xuống máy tính của bạn!</p>
+                <div class="step-img">
+                    <!-- Ảnh 3 sẽ được nạp ở đây -->
+                    <img src="step3.png" alt="Các nút xuất file DOCX và PDF trên ChatGPT" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq">
+        <h2 class="section-title">Hỏi đáp thường gặp (FAQ)</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">Tiện ích này có thu thập dữ liệu hội thoại của tôi không?</div>
+                <div class="faq-answer">Hoàn toàn KHÔNG. Toàn bộ quá trình quét dữ liệu, xử lý công thức toán học và tạo file Word/PDF đều diễn ra trực tiếp trên trình duyệt của bạn (offline local). Tiện ích không gửi bất kỳ dữ liệu nào về máy chủ bên ngoài.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Tôi có cần trả phí để sử dụng không?</div>
+                <div class="faq-answer">Tiện ích hoàn toàn miễn phí cài đặt trên cửa hàng Chrome và cung cấp các tính năng cơ bản rất mạnh mẽ. Tuy nhiên, nhà phát triển có thể có các gói nâng cấp (Premium) cho các tính năng tùy chỉnh nâng cao.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Công thức toán học khi tải về có chỉnh sửa được không?</div>
+                <div class="faq-answer">Với cấu hình mặc định của tiện ích "ChatGPT to Word or PDF", các công thức toán học, biểu thức vật lý thường được xuất dưới dạng Native Equation (Hoặc đôi khi là dạng hình ảnh Vector chất lượng cao để tránh tình trạng vỡ form lỗi font chữ khi mang qua máy tính khác).</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Tôi dùng trình duyệt Edge hoặc Brave thì có cài được không?</div>
+                <div class="faq-answer">Có! Bất kỳ trình duyệt nào sử dụng nhân Chromium (như Microsoft Edge, Brave, Cốc Cốc, Opera) đều có thể cài đặt trực tiếp từ Chrome Web Store một cách dễ dàng.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="cta-section">
+        <h2>Sẵn sàng để làm việc thông minh hơn?</h2>
+        <p>Gắn cánh cho hiệu suất làm việc. Đừng để việc Copy - Paste vỡ bảng biểu, lỗi font làm tốn thời gian quý báu của bạn nữa.</p>
+        <a href="https://chromewebstore.google.com/detail/chatgpt-to-word-or-pdf/mjdmggegbkookpcmbdllcnbfboikcbop" target="_blank" class="btn btn-white">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 1.97c-.012-1.229-.441-2.455-1.282-3.296-1.503-1.503-4.087-1.503-5.59 0-1.503 1.503-1.503 4.087 0 5.59.84.84 2.067 1.27 3.296 1.282l-1.97 1.97c-1.844-.456-3.486-1.787-4.148-3.794-.972-2.946 1.104-5.918 4.148-6.195 3.03-.275 5.688 1.579 6.195 4.148.291 1.488-.135 2.929-.679 4.325z"/></svg>
+            Tải và Cài đặt Extension
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 ChatExport Guide. Được thiết kế tối ưu hóa cho trải nghiệm của bạn.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem; color: #475569;">Trang web này là trang hướng dẫn cài đặt tiện ích độc lập.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling cho các liên kết mỏ neo
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
